@@ -44,6 +44,14 @@
 
       <div class="actions-row">
         <button id="copyBtn" class="btn btn--ghost" type="button">复制今日签文</button>
+        <button id="startTimerBtn" class="btn btn--ghost" type="button">⏱️ 开始计时</button>
+      </div>
+
+      <div id="timerPanel" class="timer-panel" style="display: none">
+        <div class="timer-display">
+          <span id="timerValue" class="timer-value">00:00</span>
+        </div>
+        <button id="stopTimerBtn" class="btn btn--small" type="button">停止</button>
       </div>
 
       <div class="section-rule" aria-hidden="true"></div>
@@ -82,6 +90,21 @@
             </div>
             <p id="tankPercentLabel" class="tank-percent"><span id="tankPercent">50</span>% · 鱼缸水位</p>
           </div>
+        </section>
+
+        <div class="section-rule section-rule--inner" aria-hidden="true"></div>
+
+        <section class="history-panel result">
+          <p class="label">今日摸鱼记录</p>
+          <div id="historyList" class="history-list">
+            <p class="hint">还没有摸过鱼呢...</p>
+          </div>
+        </section>
+
+        <section id="badgePanel" class="badge-panel result" style="display: none">
+          <p class="badge-title">🏆 摸鱼成就</p>
+          <p id="badgeText" class="badge-text">大摸鱼家</p>
+          <p class="hint">你今天已经抽取了10次以上！</p>
         </section>
       </div>
     </main>
