@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="今日鱼签：抽一支适合当下的摸鱼小任务，附带摸鱼等级与鱼缸水位。"
+    />
+    <meta property="og:title" content="今日鱼签" />
+    <meta
+      property="og:description"
+      content="今天适合摸什么鱼？点一下，抽今日摸鱼签。"
+    />
+    <meta property="og:type" content="website" />
+    <title>今日鱼签</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bubble-fish" aria-hidden="true">
+      <div class="fish-tail"></div>
+      <div class="fish-body">
+        <span class="fish-eye"></span>
+      </div>
+      <span class="bubble b1"></span>
+      <span class="bubble b2"></span>
+      <span class="bubble b3"></span>
+      <span class="bubble b4"></span>
+      <span class="bubble b5"></span>
+    </div>
+
+    <main class="card">
+      <p class="fish-mark">🐟</p>
+      <h1>今日鱼签</h1>
+      <p class="subtitle">今天适合摸什么鱼？</p>
+
+      <button id="generateBtn" class="btn" type="button">点我抽取今日摸鱼签</button>
+
+      <div class="actions-row">
+        <button id="copyBtn" class="btn btn--ghost" type="button">复制今日签文</button>
+      </div>
+
+      <div class="section-rule" aria-hidden="true"></div>
+
+      <div id="liveRegion" class="live-region" aria-live="polite" aria-atomic="true">
+        <section class="result-panel result" data-section="sign">
+          <p class="panel-eyebrow">今日推荐</p>
+          <p id="recommendation" class="recommendation">🪴 给植物拍张照片</p>
+          <p id="fishLevel" class="fish-level">🐟 轻度摸鱼</p>
+          <p id="fishAction" class="hint">喝水3分钟</p>
+        </section>
+
+        <div class="section-rule section-rule--inner" aria-hidden="true"></div>
+
+        <section id="tankPanel" class="tank-panel result" data-section="tank">
+          <p id="tankHeading" class="label">今日摸鱼鱼缸</p>
+          <div
+            class="tank"
+            role="group"
+            aria-labelledby="tankHeading"
+            aria-describedby="tankPercentLabel"
+          >
+            <div class="tank-track">
+              <div
+                id="tankFill"
+                class="tank-fill"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+                style="width: 50%"
+              >
+                <span class="tank-fill-shine" aria-hidden="true"></span>
+                <div id="tankFishStrip" class="tank-fish-strip" aria-hidden="true"></div>
+              </div>
+            </div>
+            <p id="tankPercentLabel" class="tank-percent"><span id="tankPercent">50</span>% · 鱼缸水位</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

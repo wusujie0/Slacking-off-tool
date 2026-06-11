@@ -1,0 +1,566 @@
+:root {
+  --paper: #f6f1e7;
+  --paper-deep: #ece3d3;
+  --ink: #1e4134;
+  --ink-soft: #355a4c;
+  --line: rgba(30, 65, 52, 0.32);
+  --panel-bg: rgba(255, 255, 255, 0.55);
+  --panel-border: rgba(30, 65, 52, 0.1);
+  --water: linear-gradient(180deg, #9fd4bc 0%, #6ab893 55%, #4a9a7a 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 14% 10%, rgba(145, 179, 143, 0.2) 0%, transparent 30%),
+    radial-gradient(circle at 88% 86%, rgba(197, 168, 127, 0.2) 0%, transparent 26%),
+    linear-gradient(180deg, #fbf8f1 0%, var(--paper) 60%, var(--paper-deep) 100%);
+  padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.bubble-fish {
+  position: fixed;
+  right: clamp(12px, 3vw, 24px);
+  bottom: clamp(18px, 4vh, 30px);
+  width: 120px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fish-body {
+  position: absolute;
+  right: 10px;
+  bottom: 18px;
+  width: 72px;
+  height: 42px;
+  border-radius: 50% 46% 52% 48%;
+  background: linear-gradient(135deg, #7ec7a4 0%, #6ab893 55%, #5fa982 100%);
+  border: 1px solid rgba(30, 65, 52, 0.25);
+  box-shadow: inset -8px -4px 0 rgba(20, 63, 49, 0.12);
+  transform-origin: left center;
+  animation: fish-swim 2.2s ease-in-out infinite;
+}
+
+.fish-tail {
+  position: absolute;
+  right: 74px;
+  bottom: 26px;
+  width: 0;
+  height: 0;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-right: 20px solid #6ab893;
+  filter: drop-shadow(0 1px 0 rgba(20, 63, 49, 0.12));
+  transform-origin: right center;
+  animation: tail-wag 0.6s ease-in-out infinite;
+}
+
+.fish-eye {
+  position: absolute;
+  right: 13px;
+  top: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16352b;
+}
+
+.fish-eye::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.bubble {
+  position: absolute;
+  right: 4px;
+  bottom: 38px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(117, 165, 152, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  opacity: 0;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.bubble.b1 {
+  animation: bubble-up 2.4s linear infinite;
+}
+
+.bubble.b2 {
+  animation: bubble-up 2.8s linear 0.4s infinite;
+  width: 8px;
+  height: 8px;
+}
+
+.bubble.b3 {
+  animation: bubble-up 2.2s linear 0.95s infinite;
+  width: 12px;
+  height: 12px;
+}
+
+.bubble.b4 {
+  animation: bubble-up 2.6s linear 1.3s infinite;
+  width: 7px;
+  height: 7px;
+}
+
+.bubble.b5 {
+  animation: bubble-up 3s linear 1.75s infinite;
+  width: 9px;
+  height: 9px;
+}
+
+.card {
+  width: min(82vw, 490px);
+  padding: 30px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(30, 65, 52, 0.14);
+  background: rgba(255, 251, 242, 0.8);
+  box-shadow: 0 8px 28px rgba(34, 46, 39, 0.14);
+  text-align: center;
+  position: relative;
+  animation: rise-in 520ms ease-out both;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(30, 65, 52, 0.16);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: clamp(2rem, 7vw, 3.1rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.fish-mark {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  animation: fish-float 2.6s ease-in-out infinite;
+}
+
+.subtitle {
+  margin: 8px 0 16px;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  opacity: 0;
+  animation: fade-up 480ms ease-out 100ms both;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  padding: 11px 20px;
+  border: 1px solid rgba(30, 65, 52, 0.4);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 239, 227, 0.9));
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+  opacity: 1;
+  animation: btn-intro 460ms ease-out 150ms both;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(245, 239, 227, 0.95));
+  box-shadow: 0 6px 14px rgba(30, 65, 52, 0.18);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn.tap {
+  animation: tap-bounce 260ms ease;
+}
+
+.btn--ghost {
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-color: rgba(30, 65, 52, 0.22);
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(30, 65, 52, 0.1);
+}
+
+.actions-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.live-region {
+  text-align: center;
+}
+
+.result-panel,
+.tank-panel {
+  padding: 16px 14px;
+  border-radius: 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(4px);
+}
+
+.panel-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
+.result {
+  padding: 0;
+}
+
+.result.reveal {
+  animation: section-pop 280ms ease;
+}
+
+.label {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.recommendation {
+  margin: 0;
+  min-height: 1.8em;
+  font-size: 1.22rem;
+  font-weight: 600;
+}
+
+.recommendation.flash {
+  animation: pop 260ms ease;
+}
+
+.fish-level.flash,
+.hint.flash {
+  animation: pop 260ms ease;
+}
+
+.fish-level {
+  margin: 14px 0 2px;
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 6px 0 0;
+  min-height: 1.6em;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.section-rule {
+  height: 1px;
+  margin: 18px 0;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--line) 15%,
+    var(--line) 85%,
+    transparent
+  );
+  opacity: 0;
+  animation: divider-reveal 700ms ease 220ms both;
+}
+
+.section-rule--inner {
+  margin: 14px 0;
+  animation: none;
+  opacity: 1;
+}
+
+.tank {
+  text-align: left;
+}
+
+.tank-track {
+  position: relative;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(30, 65, 52, 0.08);
+  border: 1px solid rgba(30, 65, 52, 0.12);
+  overflow: hidden;
+}
+
+.tank-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  max-width: 100%;
+  border-radius: inherit;
+  background: var(--water);
+  box-shadow: inset 0 -2px 0 rgba(20, 63, 49, 0.15);
+  transition: width 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+  overflow: hidden;
+}
+
+.tank-fill-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 42%,
+    transparent 55%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.tank-fish-strip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 4px;
+  font-size: 0.72rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5));
+}
+
+.tank-percent {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.tank-panel.flash .tank-track {
+  animation: bar-glow 320ms ease;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.7;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes section-pop {
+  0% {
+    transform: translateY(5px) scale(0.985);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tap-bounce {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes btn-intro {
+  0% {
+    transform: translateY(6px) scale(0.98);
+    box-shadow: 0 0 0 rgba(30, 65, 52, 0);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 3px 8px rgba(30, 65, 52, 0.1);
+  }
+}
+
+@keyframes divider-reveal {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fish-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+}
+
+@keyframes fish-swim {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}
+
+@keyframes tail-wag {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+
+@keyframes bubble-up {
+  0% {
+    transform: translate(0, 0) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-30px, -88px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes bar-glow {
+  0% {
+    filter: brightness(0.95);
+    transform: scale(0.985);
+  }
+  60% {
+    filter: brightness(1.08);
+    transform: scale(1.02);
+  }
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 22px 16px;
+  }
+
+  .bubble-fish {
+    transform: scale(0.82);
+    transform-origin: right bottom;
+    right: 4px;
+    bottom: 8px;
+  }
+
+  .recommendation {
+    font-size: 1.05rem;
+  }
+
+  .result-panel,
+  .tank-panel {
+    padding: 14px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
