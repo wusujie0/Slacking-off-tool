@@ -37,21 +37,33 @@
 
     <main class="card">
       <p class="fish-mark">🐟</p>
-      <h1>今日鱼签</h1>
-      <p class="subtitle">今天适合摸什么鱼？</p>
+      <h1 id="appTitle">今日鱼签</h1>
+      <p id="appSubtitle" class="subtitle">今天适合摸什么鱼？</p>
 
       <button id="generateBtn" class="btn" type="button">点我抽取今日摸鱼签</button>
 
       <div class="actions-row">
         <button id="copyBtn" class="btn btn--ghost" type="button">复制今日签文</button>
         <button id="startTimerBtn" class="btn btn--ghost" type="button">⏱️ 开始计时</button>
+        <button id="pauseTimerBtn" class="btn btn--ghost" type="button" style="display: none">
+          ⏸️ 暂停
+        </button>
       </div>
+
+      <div class="actions-row actions-row--tools">
+        <button id="modeBtn" class="btn btn--ghost" type="button">不重复模式：关</button>
+        <button id="themeBtn" class="btn btn--ghost" type="button">切换到：摸鱼神社</button>
+      </div>
+
+      <p id="drawModeHint" class="hint hint--mode">当前为随机抽签模式</p>
 
       <div id="timerPanel" class="timer-panel" style="display: none">
         <div class="timer-display">
           <span id="timerValue" class="timer-value">00:00</span>
         </div>
-        <button id="stopTimerBtn" class="btn btn--small" type="button">停止</button>
+        <div class="timer-actions">
+          <button id="stopTimerBtn" class="btn btn--small" type="button">停止</button>
+        </div>
       </div>
 
       <div class="section-rule" aria-hidden="true"></div>

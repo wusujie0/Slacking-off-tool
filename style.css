@@ -9,6 +9,17 @@
   --water: linear-gradient(180deg, #9fd4bc 0%, #6ab893 55%, #4a9a7a 100%);
 }
 
+body[data-theme="shrine"] {
+  --paper: #f6eee3;
+  --paper-deep: #eadfcd;
+  --ink: #433127;
+  --ink-soft: #6a4f3c;
+  --line: rgba(90, 62, 42, 0.3);
+  --panel-bg: rgba(255, 250, 242, 0.62);
+  --panel-border: rgba(90, 62, 42, 0.14);
+  --water: linear-gradient(180deg, #eabf86 0%, #d2905a 55%, #b66f3f 100%);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -239,6 +250,16 @@ h1 {
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.actions-row--tools {
+  margin-top: 8px;
+}
+
+.hint--mode {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  min-height: 1.2em;
 }
 
 .live-region {
@@ -551,6 +572,11 @@ h1 {
 
 .timer-display {
   margin-bottom: 10px;
+}
+
+.timer-actions {
+  display: flex;
+  justify-content: center;
 }
 
 .timer-value {
